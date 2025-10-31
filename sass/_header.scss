@@ -1,0 +1,70 @@
+.header {
+    background-image: linear-gradient(rgba($color-secondary, .93), rgba($color-secondary, .93)),
+        url(../img/hero.jpeg);
+    background-size: cover;
+    background-position: center;
+
+    grid-column: full-start / col-end 6;
+
+    display: grid;
+    grid-template-rows: 1fr max-content minmax(6rem, min-content) 1fr;
+    grid-template-columns: minmax(min-content, max-content);
+    grid-row-gap: 1.5rem;
+    justify-content: center;
+
+    padding: 4rem 8rem 8rem 8rem;
+
+    @media only screen and (max-width: $bg-medium) {
+        grid-column: 1 / -1;
+    }
+
+    @media only screen and (max-width: $bg-small) {
+       padding: 5rem;
+    }
+
+    &-logo {
+        height: 3rem;
+        justify-self: center;
+    }
+
+    &-btn {
+        justify-self: start;
+        align-self: start;
+    }
+
+    &-connections-text {
+        font-size: 1.6rem;
+        color: $color-grey-light-2;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+        white-space: nowrap;
+
+        &::before,
+        &::after {
+            content: "";
+            display: block;
+            flex: 1 1 0;  
+            height: 1px;
+            min-width: 0; 
+            background-color: currentColor;
+        }
+    }
+    
+    &-connections-logos {
+        display: flex;
+        gap: 3rem;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            flex: 1 1 0;
+            min-width: 0;
+            max-height: 2.5rem;
+            max-width: 100%;
+            filter: brightness(70%);
+        }
+    }
+}

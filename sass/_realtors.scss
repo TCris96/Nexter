@@ -1,0 +1,44 @@
+.realtors {
+    background-color: $color-secondary;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+
+    grid-column: col-start 7 / full-end;
+
+    @media only screen and (max-width: $bg-medium) {
+        grid-column: 1 / -1;
+    }
+    
+    &-container {
+        display: grid;
+        grid-template-columns: min-content max-content;
+        grid-column-gap: 2rem;
+        grid-row-gap: 5vh;
+        justify-items: center;
+        align-items: center;
+        
+        @media only screen and (max-width: $bg-medium) {
+            grid-template-columns: repeat(3, min-content max-content);
+        }
+
+        @media only screen and (max-width: $bg-small) {
+            grid-template-columns: min-content max-content;
+        }
+        
+        .realtor-img {
+            border-radius: 50%;
+            width: 7rem;
+            display: block;
+        }
+
+        .realtor-score {
+            text-transform: uppercase;
+            color: $color-grey-light-2;
+            margin-top: -2px;
+        }
+    }
+}
